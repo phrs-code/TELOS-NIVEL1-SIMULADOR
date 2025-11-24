@@ -183,5 +183,50 @@ const motivoComMaisFalhas = Object.keys(motivosFalha).reduce((accumulator, item)
 )
 
 console.log(`Maior motivo de falhas de repasse: ${motivoComMaisFalhas}: ${motivosFalha[motivoComMaisFalhas]} repasses`)
-
+console.log('-------------------------------')
 // História 4
+
+const orgaoSeparado = 'Polícia Militar'
+console.log('Órgão selecionado para análise: ' + orgaoSeparado)
+
+const orgaoSelecionado = data.filter(item => item.orgao === orgaoSeparado)
+if(orgaoSelecionado.length > 0){
+    orgaoSelecionado.forEach( item => {
+        console.log(`Órgão: ${item.orgao} // Data: ${item.data} // Status: ${item.status} // Motivo: ${item.motivo || 'N/A'} // Valor: R$ ${item.valor}`)
+    })
+}else{
+    console.log('ERRO! Nenhuma transação encontrada para o órgão: ' + orgaoSeparado)
+}    
+console.log('-------------------------------')
+// História 5
+
+const testeDeErro = require('./testeErro.json')
+const motivosInvalidos = 
+[
+    "nao informado",
+    "n/a",
+    "indisponivel",
+    "sem motivo"
+]
+
+const invalidas = testeDeErro.filter(item => {
+    const erro = item.status === 'falha'
+
+    const motivoIsolado = String(item.motivo || "").toLowerCase().trim()
+
+    const motivoInvalido = motivoIsolado === "" ||motivosInvalidos.includes(motivoIsolado)
+    return erro && motivoInvalido
+})
+
+console.log('Dados inválidos encontrados: ' + invalidas.length)
+console.log('-------------------------------')
+
+if (invalidas.length > 0){
+    console.log('Foram encontradas falhas sem motivo declarado:')
+    invalidas.forEach(item => {
+        console.log(`Órgão: ${item.orgao} // Data: ${item.data} // Valor: R$ ${item.valor}`)
+    })
+}else{
+    console.log('Não foram encontradas nenhuma falha sem motivo.')
+}
+console.log('-------------------------------')
