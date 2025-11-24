@@ -200,7 +200,6 @@ if(orgaoSelecionado.length > 0){
 console.log('-------------------------------')
 // História 5
 
-const testeDeErro = require('./testeErro.json')
 const motivosInvalidos = 
 [
     "nao informado",
@@ -209,7 +208,7 @@ const motivosInvalidos =
     "sem motivo"
 ]
 
-const invalidas = testeDeErro.filter(item => {
+const invalidas = data.filter(item => {
     const erro = item.status === 'falha'
 
     const motivoIsolado = String(item.motivo || "").toLowerCase().trim()
@@ -230,3 +229,24 @@ if (invalidas.length > 0){
     console.log('Não foram encontradas nenhuma falha sem motivo.')
 }
 console.log('-------------------------------')
+
+// História 6
+
+const RepassesInvalidos = data.filter(item => {
+     return item.status === 'falha' && (!item.motivo || item.motivo.trim() === "")
+})
+
+const infosValidas = data.filter(item => {
+    return !(item.status === 'falha' && (!item.motivo || item.motivo.trim() === ""))
+})
+
+console.log('repasses inválidos que removidos: ' + RepassesInvalidos.length)
+console.log('Repasses válidos: ' + infosValidas.length)
+
+const validoSucesso = infosValidas.filter(item => item.status === 'sucesso').length
+const validoFalha = infosValidas.filter(item => item.status === 'falha').length
+
+console.log('-------------------------------')
+console.log('Repasses válidos e bem-sucedidos: ' + validoSucesso)
+console.log('Repasses válidos que falharam: ' + validoFalha)
+console.log('Número total de repasses com dados válidos: ' + infosValidas.length)
