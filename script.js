@@ -109,6 +109,7 @@ const maioresRepasses = data.filter(item => item.valor === maiorValor)
 //3.a) Repasse com maior valor
 
 console.log('Maior repasse:')
+maioresRepasses.sort((a,b) => b-a)
 maioresRepasses.forEach(item => {
     console.log(`${item.orgao} / Data: ${item.data} / Valor: ${item.valor} / Status: ${item.status}`)
 })
@@ -166,7 +167,7 @@ const repassesFalhaPorgao = data
     }, {})
 
 const orgaoCMaisRepassesFalha = Object.keys(repassesFalhaPorgao).reduce((accumulator, item) =>
-    repassesFalhaPorgao[accumulator] < repassesFalhaPorgao[item] ? accumulator : item
+    repassesFalhaPorgao[accumulator] > repassesFalhaPorgao[item] ? accumulator : item
 )
 
 console.log(`Órgão com mais repasses com falha: ${orgaoCMaisRepassesFalha}: ${repassesFalhaPorgao[orgaoCMaisRepassesFalha]} repasses`)
